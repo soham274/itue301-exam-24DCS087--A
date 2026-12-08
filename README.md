@@ -173,14 +173,14 @@ Measured using `npm run build` (`vite build`) in `frontend/`:
 | Build Configuration | Main JS Bundle File | Raw Size | Gzip Size |
 |---|---|---|---|
 | **Before `React.lazy` (eager import)** | `dist/assets/index-DtxZ_fuQ.js` | `178.85 kB` | `57.16 kB` |
-| **After `React.lazy` + `Suspense`** | `dist/assets/index-Cg_9Hhdq.js` + `dist/assets/AgentPanel-DW2W4k_0.js` | `178.17 kB` (main) / `1.98 kB` (AgentPanel chunk) | `57.34 kB` (main) / `0.95 kB` (AgentPanel chunk) |
+| **After `React.lazy` + `Suspense`** | `dist/assets/index-fOSpxa6B.js` + `dist/assets/AgentPanel-DQrd0QD-.js` | `178.16 kB` (main) / `1.98 kB` (AgentPanel chunk) | `57.33 kB` (main) / `0.95 kB` (AgentPanel chunk) |
 
 Actual Vite build output after adding `React.lazy()` and `Suspense`:
 ```text
 dist/index.html                       0.43 kB │ gzip:  0.29 kB
 dist/assets/index-960ZddDL.css        6.63 kB │ gzip:  1.75 kB
-dist/assets/AgentPanel-DW2W4k_0.js    1.98 kB │ gzip:  0.95 kB
-dist/assets/index-Cg_9Hhdq.js       178.17 kB │ gzip: 57.34 kB
+dist/assets/AgentPanel-DQrd0QD-.js    1.98 kB │ gzip:  0.95 kB
+dist/assets/index-fOSpxa6B.js       178.16 kB │ gzip: 57.33 kB
 ```
 
 ---
