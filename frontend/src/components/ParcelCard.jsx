@@ -18,9 +18,13 @@ function ParcelCard({
   const badgeColor = STATUS_COLORS[status] || 'grey';
 
   return (
-    <div className="parcel-card">
+    <article className="parcel-card">
       <div className="parcel-card-header">
-        <strong className="tracking-id">{trackingId}</strong>
+        <div>
+          <span className="meta-label">Tracking ID</span>
+          <strong className="tracking-id">{trackingId}</strong>
+        </div>
+
         <div className="badge-group">
           {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
           <span
@@ -33,32 +37,36 @@ function ParcelCard({
       </div>
 
       <div className="parcel-card-body">
-        <p>
-          <span>Destination City:</span> {destinationCity}
-        </p>
-        <p>
-          <span>Weight:</span> {weightKg} kg
-        </p>
-        <p>
-          <span>Service Type:</span> {serviceType}
-        </p>
-        <p>
-          <span>Charge:</span> ₹{charge}
-        </p>
+        <div className="parcel-row">
+          <span className="meta-label">Destination</span>
+          <span className="meta-value">{destinationCity}</span>
+        </div>
+        <div className="parcel-row">
+          <span className="meta-label">Weight</span>
+          <span className="meta-value">{weightKg} kg</span>
+        </div>
+        <div className="parcel-row">
+          <span className="meta-label">Service</span>
+          <span className="meta-value capitalize">{serviceType}</span>
+        </div>
+        <div className="parcel-row">
+          <span className="meta-label">Charge</span>
+          <span className="meta-value price">₹{charge}</span>
+        </div>
       </div>
 
       {status === 'booked' && (
         <div className="parcel-card-actions">
           <button
             type="button"
-            className="btn-danger"
+            className="btn-cancel"
             onClick={() => onCancel(trackingId)}
           >
-            Cancel
+            Cancel Shipment
           </button>
         </div>
       )}
-    </div>
+    </article>
   );
 }
 

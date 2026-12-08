@@ -95,10 +95,13 @@ function MyParcelsPage() {
   return (
     <div className="page-container">
       <div className="page-header">
-        <h1>My Parcels</h1>
+        <div>
+          <span className="eyebrow">Shipments Overview</span>
+          <h1>My Parcels</h1>
+        </div>
 
         <div className="filter-group">
-          <label htmlFor="statusFilter">Filter by Status:</label>
+          <label htmlFor="statusFilter">Filter Status</label>
           <select
             id="statusFilter"
             value={statusFilter}
@@ -118,7 +121,9 @@ function MyParcelsPage() {
       {error && <p className="error-msg">{error}</p>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <p className="info-msg">No parcels found.</p>
+        <div className="card empty-state">
+          <p>No parcels match the selected filter.</p>
+        </div>
       )}
 
       <div className="parcel-grid">

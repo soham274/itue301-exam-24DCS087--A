@@ -67,7 +67,8 @@ function LoginPage() {
   return (
     <div className="page-container">
       <div className="card form-card">
-        <h1>{mode === 'login' ? 'SwiftParcel Login' : 'Create Customer Account'}</h1>
+        <span className="eyebrow">SwiftParcel Logistics</span>
+        <h1>{mode === 'login' ? 'Sign In' : 'Create Customer Account'}</h1>
 
         <div className="tab-row">
           <button

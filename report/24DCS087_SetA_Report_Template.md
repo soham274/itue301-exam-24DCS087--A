@@ -37,7 +37,7 @@ Capture the following 8 live screenshots while running the backend, frontend, Po
 ---
 
 ### Screenshot 4 — Build Output Showing Separate `AgentPanel` Chunk
-> **How to capture:** Run `npm run build` inside `frontend/`. Capture the terminal output showing `dist/assets/AgentPanel-CpN59fi_.js` (`1.91 kB`) alongside `dist/assets/index-BIGR33eO.js` (`175.75 kB`).
+> **How to capture:** Run `npm run build` inside `frontend/`. Capture the terminal output showing `dist/assets/AgentPanel-DW2W4k_0.js` (`1.98 kB`) alongside `dist/assets/index-Cg_9Hhdq.js` (`178.17 kB`).
 
 **Observed Build Output (captured on 2026-12-08):**
 ```text
@@ -47,10 +47,10 @@ transforming...
 rendering chunks...
 computing gzip size...
 dist/index.html                       0.43 kB │ gzip:  0.29 kB
-dist/assets/index-By_Qtaw1.css        3.59 kB │ gzip:  1.10 kB
-dist/assets/AgentPanel-CpN59fi_.js    1.91 kB │ gzip:  0.93 kB
-dist/assets/index-BIGR33eO.js       175.75 kB │ gzip: 56.91 kB
-✓ built in 453ms
+dist/assets/index-960ZddDL.css        6.63 kB │ gzip:  1.75 kB
+dist/assets/AgentPanel-DW2W4k_0.js    1.98 kB │ gzip:  0.95 kB
+dist/assets/index-Cg_9Hhdq.js       178.17 kB │ gzip: 57.34 kB
+✓ built in 463ms
 ```
 
 `[INSERT SCREENSHOT 4 HERE: Terminal screenshot of vite build output]`

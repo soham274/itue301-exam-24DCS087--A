@@ -55,6 +55,7 @@ function AgentPanel() {
   return (
     <div className="page-container">
       <div className="card form-card">
+        <span className="eyebrow">Dispatch Operations</span>
         <h1>Agent Panel</h1>
         <p className="info-msg">
           Dispatch tools for updating parcel delivery status along the workflow:
