@@ -62,7 +62,7 @@ function ParcelCard({
             className="btn-cancel"
             onClick={() => onCancel(trackingId)}
           >
-            Cancel Shipment
+            Cancel
           </button>
         </div>
       )}

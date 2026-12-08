@@ -34,30 +34,33 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// PATCH /api/v1/hubs/:id (Agent only, invalidates hubs cache)
+// PATCH /api/v1/hubs/:id (Agent only, toggles or updates isOperational and invalidates hubs cache)
 router.patch('/:id', authGuard, authorize('agent'), async (req, res, next) => {
   try {
-    const allowedFields = ['name', 'city', 'pincode', 'isOperational'];
-    const updates = {};
-
-    for (const field of allowedFields) {
-      if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
-      }
-    }
-
-    const updatedHub = await Hub.findByIdAndUpdate(req.params.id, updates, {
-      new: true,
-      runValidators: true,
-    });
-
-    if (!updatedHub) {
+    const hub = await Hub.findById(req.params.id);
+    if (!hub) {
       return res.status(404).json({
         success: false,
         message: 'Hub not found.',
       });
     }
 
+    const body = req.body || {};
+    const allowedFields = ['name', 'city', 'pincode', 'isOperational'];
+    let hasExplicitUpdate = false;
+
+    for (const field of allowedFields) {
+      if (body[field] !== undefined) {
+        hub[field] = body[field];
+        hasExplicitUpdate = true;
+      }
+    }
+
+    if (!hasExplicitUpdate) {
+      hub.isOperational = !hub.isOperational;
+    }
+
+    const updatedHub = await hub.save();
     hubCache.del(HUBS_CACHE_KEY);
 
     return res.status(200).json({
